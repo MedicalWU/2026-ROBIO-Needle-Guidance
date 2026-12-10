@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Human-in-the-Loop Ultrasound Guidance System for Needle Puncture | IEEE ROBIO 2026</title>
+
+<meta name="description" content="A magnetic-tracking guidance system for freehand ultrasound-guided needle puncture that stabilizes the displayed alignment cue with a motion-aware adaptive Kalman filter.">
+<meta property="og:title" content="A Human-in-the-Loop Ultrasound Guidance System for Needle Puncture via Adaptive Motion Stabilization">
+<meta property="og:description" content="IEEE ROBIO 2026 — steady yet responsive needle guidance for freehand puncture.">
+<meta property="og:image" content="assets/poster.jpg">
+<meta property="og:type" content="website">
+
+<!-- Bootstrap 5.3.3 (vendored locally so the page works offline and behind restrictive networks) -->
+<link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#12212e;
+    --muted:#5f707d;
+    --line:#e3e8ec;
+    --brand:#0b4f8a;
+    --brand-soft:#eef4fa;
+  }
+  html{scroll-behavior:smooth; scroll-padding-top:76px;}
+  body{
+    color:var(--ink);
+    background:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,
+                "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);}
+  a:hover{color:#083a66;}
+
+  /* ---------- nav ---------- */
+  .navbar{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar .navbar-brand{font-weight:700; letter-spacing:.2px; font-size:1rem;}
+  .navbar .nav-link{color:#3f5160; font-size:.92rem; padding:.35rem .8rem !important;}
+  .navbar .nav-link:hover{color:var(--brand);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 28px;}
+  .venue-badge{
+    display:inline-block; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--brand); background:var(--brand-soft); border:1px solid #d7e5f2;
+    padding:.32rem .7rem; border-radius:999px; font-weight:600;
+  }
+  .paper-title{
+    font-size:clamp(1.55rem,3.2vw,2.5rem);
+    line-height:1.28; font-weight:700; letter-spacing:-.01em; margin:1rem 0 1.1rem;
+  }
+  .authors{font-size:1.05rem; line-height:1.9;}
+  .authors a{text-decoration:none;}
+  .authors sup{font-size:.62em; color:var(--muted);}
+  .affil{color:var(--muted); font-size:.9rem; line-height:1.8; margin-top:.45rem;}
+  .btn-pill{border-radius:999px; padding:.5rem 1.25rem; font-size:.92rem; font-weight:600;}
+  .btn-brand{background:var(--brand); border-color:var(--brand); color:#fff;}
+  .btn-brand:hover{background:#083a66; border-color:#083a66; color:#fff;}
+  .btn-ghost{border:1px solid #cdd8e2; color:var(--ink); background:#fff;}
+  .btn-ghost:hover{background:#f5f8fb; border-color:#b9c8d6; color:var(--ink);}
+
+  /* ---------- key figures ---------- */
+  .kpi-row{border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:2rem;}
+  .kpi{padding:1.15rem .9rem; text-align:center;}
+  .kpi + .kpi{border-left:1px solid var(--line);}
+  .kpi .num{display:block; font-size:1.42rem; font-weight:700; color:var(--brand); letter-spacing:-.01em;}
+  .kpi .lbl{display:block; font-size:.76rem; color:var(--muted); margin-top:.2rem; line-height:1.4;}
+  @media (max-width:575.98px){
+    .kpi + .kpi{border-left:0; border-top:1px solid var(--line);}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0;}
+  .section-title{
+    font-size:1.35rem; font-weight:700; letter-spacing:-.01em; margin-bottom:1.35rem;
+    padding-bottom:.6rem; border-bottom:2px solid var(--ink); display:inline-block;
+  }
+  .lead-text{font-size:1.02rem; line-height:1.85; color:#22333f;}
+  .figure-block{margin:0 0 1.6rem;}
+  .figure-block img{
+    width:100%; height:auto; display:block;
+    border:1px solid var(--line); border-radius:10px; background:#fff;
+  }
+  .figcap{font-size:.84rem; color:var(--muted); line-height:1.65; margin-top:.6rem;}
+  .figcap b{color:#3f5160;}
+
+  .video-wrap{
+    border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    background:#0d1620; box-shadow:0 12px 34px rgba(18,33,46,.10);
+  }
+  .video-wrap video,.video-wrap img{width:100%; display:block;}
+
+  .method-list{list-style:none; padding:0; margin:0;}
+  .method-list li{position:relative; padding-left:1.6rem; margin-bottom:1rem; line-height:1.8;}
+  .method-list li::before{
+    content:""; position:absolute; left:.15rem; top:.62rem;
+    width:.5rem; height:.5rem; border-radius:50%; background:var(--brand);
+  }
+  .method-list b{font-weight:650;}
+
+  /* ---------- tables ---------- */
+  .table-card{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .table-card .table{margin-bottom:0;}
+  .table thead th{
+    background:#f6f9fc; border-bottom:1px solid var(--line); color:#3f5160;
+    font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
+    white-space:nowrap; padding:.65rem .8rem;
+  }
+  .table td{font-size:.95rem; padding:.62rem .8rem; vertical-align:middle; border-color:#eef2f5;}
+  .table tbody tr.ours{background:#f2f8ff;}
+  .table tbody tr.ours td:first-child{font-weight:700; color:var(--brand);}
+  .table-note{font-size:.82rem; color:var(--muted); line-height:1.65; margin-top:.55rem;}
+  .tcap{font-size:.86rem; font-weight:650; color:#3f5160; margin-bottom:.5rem;}
+
+  /* ---------- citation ---------- */
+  .bibbox{position:relative; background:#0f1c27; border-radius:12px; padding:1.1rem 1.2rem;}
+  .bibbox pre{
+    margin:0; color:#d6e4ef; font-size:.845rem; line-height:1.7;
+    white-space:pre-wrap; word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  .copy-btn{
+    position:absolute; top:.6rem; right:.6rem; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.08); color:#dbe8f3; font-size:.76rem;
+    padding:.25rem .6rem; border-radius:6px; cursor:pointer;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.16);}
+
+  footer{border-top:1px solid var(--line); padding:26px 0 34px; color:var(--muted); font-size:.85rem;}
+  footer a{text-decoration:none;}
+  .soft{background:#fafcfd;}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand text-decoration-none" href="#top">Needle Guidance · ROBIO 2026</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#abstract">Abstract</a></li>
+        <li class="nav-item"><a class="nav-link" href="#method">Method</a></li>
+        <li class="nav-item"><a class="nav-link" href="#results">Results</a></li>
+        <li class="nav-item"><a class="nav-link" href="#citation">Citation</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-ghost btn-pill btn-sm" href="https://github.com/MedicalWU/2026-ROBIO-Needle-Guidance" target="_blank" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 text-center">
+        <span class="venue-badge">IEEE ROBIO 2026 · Tengchong, China</span>
+
+        <h1 class="paper-title">
+          A Human-in-the-Loop Ultrasound Guidance System for<br class="d-none d-md-block">
+          Needle Puncture via Adaptive Motion Stabilization
+        </h1>
+
+        <p class="authors mb-1">
+          <a href="https://github.com/MedicalWU" target="_blank" rel="noopener">Yanhong Wu</a><sup>1</sup>&nbsp;&nbsp;
+          Ruoyu Xu<sup>2</sup>&nbsp;&nbsp;
+          Wenhao Yang<sup>1</sup>&nbsp;&nbsp;
+          Zihan Men<sup>3</sup>&nbsp;&nbsp;
+          Zixing Jiang<sup>1</sup>&nbsp;&nbsp;
+          <a href="mailto:lizheng@cuhk.edu.hk">Zheng Li</a><sup>1,2,&#42;</sup>
+        </p>
+
+        <p class="affil mb-0">
+          <sup>1</sup>Department of Surgery, The Chinese University of Hong Kong &nbsp;·&nbsp;
+          <sup>2</sup>Multi-Scale Medical Robotics Center, The Chinese University of Hong Kong &nbsp;·&nbsp;
+          <sup>3</sup>Li Ka Shing Faculty of Medicine, The University of Hong Kong
+          <br><sup>&#42;</sup>Corresponding author
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+          <a class="btn btn-brand btn-pill" href="#video">Watch the demo</a>
+          <a class="btn btn-ghost btn-pill" href="#citation">BibTeX</a>
+          <a class="btn btn-ghost btn-pill" href="https://github.com/MedicalWU/2026-ROBIO-Needle-Guidance" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- key numbers -->
+    <div class="row kpi-row">
+      <div class="col-6 col-md-3 kpi">
+        <span class="num">0.20 → 0.07 mm</span>
+        <span class="lbl">Static fluctuation (raw → filtered)</span>
+      </div>
+      <div class="col-6 col-md-3 kpi">
+        <span class="num">20.1 ms</span>
+        <span class="lbl">Response delay, 96% below fixed-gain KF</span>
+      </div>
+      <div class="col-6 col-md-3 kpi">
+        <span class="num">58.3 → 36.9 s</span>
+        <span class="lbl">Task completion time, US-only → assisted</span>
+      </div>
+      <div class="col-6 col-md-3 kpi">
+        <span class="num">80% → 100%</span>
+        <span class="lbl">Puncture success rate for novices</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= VIDEO ================= -->
+<section id="video" class="pt-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="video-wrap">
+          <video src="demo.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+        </div>
+        <p class="figcap mt-3">
+          <b>Demo video.</b> Freehand in-plane puncture with the proposed magnetic-tracking guidance:
+          the interface shows only two stabilized cues — signed out-of-plane distance
+          <i>d</i><sub>⊥</sub> and needle-to-plane angle <i>θ</i><sub>plane</sub> — while the operator keeps full manual control.
+          &nbsp;<a href="demo.mp4" download>Download (MP4, ~6 MB)</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABSTRACT ================= -->
+<section id="abstract" class="soft">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h2 class="section-title">Abstract</h2>
+        <p class="lead-text mb-0">
+          The freehand in-plane ultrasound guided puncture requires the operator to manipulate the
+          ultrasound probe and needle independently while interpreting a two-dimensional image.
+          Sensor measurement jitter and involuntary hand motion lead to fluctuating visual cues and
+          unnecessary corrective movements. We propose a magnetic tracking based guidance system that
+          uses two magnetic sensors to track the probe and needle and reduces their relative 6-DoF pose
+          to two actionable variables: the signed out-of-plane distance and the needle-to-plane angular
+          error. A motion aware adaptive Kalman filter is further introduced to stabilize the guidance
+          cues under quasistatic conditions while maintaining responsiveness under intentional motion.
+          The system is fully freehand and requires neither a mechanical guidance device nor hardware
+          damping. Experiments using a sensor mounted on a robot showed that the proposed filter reduced
+          stationary fluctuations from 0.20 mm to 0.07 mm while limiting the motion response latency to
+          20.1 ms. In a novice phantom puncture study, system assistance reduced task completion time
+          from 58.3 s to 36.9 s and increased task success rate from 80.0% to 100%, while also reducing
+          hand path length, needle visibility loss, and NASA-TLX workload scores. These results
+          demonstrate that the proposed system provides stable yet responsive guidance and facilitates
+          more efficient freehand probe-needle coordination.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h2 class="section-title">Method</h2>
+
+        <div class="figure-block">
+          <img src="assets/fig2_overview.jpg" alt="Problem, proposed solution and resulting guidance behaviour of the system">
+          <p class="figcap">
+            <b>Figure 1.</b> Problem, proposed solution, and resulting guidance behavior. The needle–probe
+            pose is reduced to two task-oriented variables and stabilized by a motion-aware adaptive
+            Kalman filter, providing steady yet responsive guidance without mechanical assistance.
+          </p>
+        </div>
+
+        <ul class="method-list">
+          <li>
+            <b>Dual-sensor magnetic tracking.</b> One sensor on the probe and one on the needle handle
+            give raw 6-DoF poses at 2000 Hz; their relative pose
+            <i>T</i><sub>N</sub><sup>P</sup> is obtained from a one-time sensor-to-tool calibration,
+            so the workflow stays fully freehand — no arm, no guide, no damping hardware.
+          </li>
+          <li>
+            <b>Dimension-reduced guidance variables.</b> Instead of displaying a full 6-DoF offset,
+            the interface exposes only the signed distance from the needle tip to the ultrasound plane
+            <i>d</i><sub>⊥</sub> and the shaft-to-plane angle <i>θ</i><sub>plane</sub>, both of which map
+            directly to a physical correction the operator can perform.
+          </li>
+          <li>
+            <b>Motion-aware adaptive Kalman filter.</b> Instead of switching between discrete operating
+            modes, the filter continuously interpolates a stable noise profile and a responsive one.
+            Motion and innovation magnitudes drive the mixing weight, so slow drift and hand tremor are
+            suppressed while deliberate motion keeps near-raw latency.
+          </li>
+        </ul>
+
+        <div class="figure-block mt-2">
+          <img src="assets/fig4_setup.jpg" alt="Phantom experimental apparatus">
+          <p class="figcap"><b>Figure 2.</b> Phantom experimental apparatus: commercial ultrasound scanner,
+            magnetic field generator, guidance workstation, and magnetic sensors mounted on the probe and
+            the needle handle.</p>
+        </div>
+
+        <div class="figure-block">
+          <img src="assets/fig5_protocol.jpg" alt="Representative puncture procedures of three participants">
+          <p class="figcap"><b>Figure 3.</b> Representative puncture procedures of three participants:
+            needle insertion, navigation-cue correction, and task completion, shown alongside the
+            corresponding B-mode frames.</p>
+        </div>
+
+        <p class="lead-text mt-4 mb-0">
+          The filter was first characterized on a robot generating repeatable motion
+          (stationary 30 s, 100 mm straight line, and a circular trajectory of 35 mm radius), then
+          integrated into the interface and evaluated in a freehand phantom study where six novices
+          performed five trials per condition under conventional B-mode ultrasound and under
+          system-assisted guidance.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="soft">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h2 class="section-title">Results</h2>
+
+        <p class="tcap">Table 1 — Filtering performance (mean ± SD, five contiguous temporal blocks per condition)</p>
+        <div class="table-card mb-2">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="text-end">Static RMSE (mm)</th>
+                  <th class="text-end">Linear RMSE (mm)</th>
+                  <th class="text-end">Circular RMSE (mm)</th>
+                  <th class="text-end">Delay (ms)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Raw measurements</td>
+                  <td class="text-end">0.20 ± 0.01</td>
+                  <td class="text-end">0.98 ± 0.16</td>
+                  <td class="text-end">2.56 ± 0.66</td>
+                  <td class="text-end">—</td>
+                </tr>
+                <tr>
+                  <td>Fixed-gain Kalman filter</td>
+                  <td class="text-end">0.07 ± 0.01</td>
+                  <td class="text-end">0.43 ± 0.12</td>
+                  <td class="text-end">2.25 ± 0.74</td>
+                  <td class="text-end">503.5 ± 153.2</td>
+                </tr>
+                <tr class="ours">
+                  <td>Adaptive KF (ours)</td>
+                  <td class="text-end">0.07 ± 0.01</td>
+                  <td class="text-end">0.94 ± 0.19</td>
+                  <td class="text-end">2.72 ± 0.91</td>
+                  <td class="text-end">20.1 ± 14.2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          Delay is measured across five linear-trajectory progress checkpoints (10%, 30%, 50%, 70%, 90%).
+          The adaptive filter matches the fixed-gain filter on static stabilization and keeps linear RMSE close
+          to the raw signal, i.e. it deliberately trades a small amount of smoothing for a 96% reduction in
+          display latency — the fixed-gain filter's 0.5 s lag shows up as visible overshoot during deliberate motion.
+        </p>
+
+        <p class="tcap mt-4">Table 2 — Phantom puncture outcomes, US-only vs. system-assisted (mean ± SD)</p>
+        <div class="table-card mb-2">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Outcome</th>
+                  <th class="text-end">US-only</th>
+                  <th class="text-end">System-assisted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Task time (s)</td>
+                  <td class="text-end">58.3 ± 7.6</td>
+                  <td class="text-end">36.9 ± 5.4</td>
+                </tr>
+                <tr>
+                  <td>Hand path length (mm)</td>
+                  <td class="text-end">234.2 ± 28.5</td>
+                  <td class="text-end">153.8 ± 19.7</td>
+                </tr>
+                <tr>
+                  <td>Needle visibility loss (events / trial)</td>
+                  <td class="text-end">4.4 ± 1.2</td>
+                  <td class="text-end">1.6 ± 0.7</td>
+                </tr>
+                <tr>
+                  <td>Success, n (%)</td>
+                  <td class="text-end">24 (80.0%)</td>
+                  <td class="text-end">30 (100%)</td>
+                </tr>
+                <tr>
+                  <td>NASA-TLX (0–100)</td>
+                  <td class="text-end">77.0 ± 6.5</td>
+                  <td class="text-end">51.3 ± 7.8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          Six novice participants × five trials per condition. Improvements were consistent across
+          participants: shorter paths indicate fewer corrective movements, and the drop in NASA-TLX
+          reflects lower perceived workload rather than a change in task difficulty.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CITATION ================= -->
+<section id="citation">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h2 class="section-title">Citation</h2>
+        <p class="lead-text">
+          If you find this work useful, please cite:
+        </p>
+        <div class="bibbox">
+          <button class="copy-btn" id="copyBib" type="button">Copy</button>
+          <pre id="bibtex">@inproceedings{wu2026needle,
+  author    = {Wu, Yanhong and Xu, Ruoyu and Yang, Wenhao and Men, Zihan and Jiang, Zixing and Li, Zheng},
+  title     = {A Human-in-the-Loop Ultrasound Guidance System for Needle Puncture via Adaptive Motion Stabilization},
+  booktitle = {2026 IEEE International Conference on Robotics and Biomimetics (ROBIO)},
+  address   = {Tengchong, China},
+  year      = {2026},
+  publisher = {IEEE}
+}</pre>
+        </div>
+        <p class="figcap mt-3 mb-0">
+          Contact: Yanhong Wu &lt;<a href="mailto:yanhongwu@cuhk.edu.hk">yanhongwu@cuhk.edu.hk</a>&gt; ·
+          Zheng Li &lt;<a href="mailto:lizheng@cuhk.edu.hk">lizheng@cuhk.edu.hk</a>&gt;
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        Department of Surgery &amp; Multi-Scale Medical Robotics Center, The Chinese University of Hong Kong.
+        <br>Page template inspired by open-source academic project pages.
+      </div>
+      <div class="col-md-4 text-md-end mt-2 mt-md-0">
+        <a href="https://github.com/MedicalWU/2026-ROBIO-Needle-Guidance">GitHub</a>
+        &nbsp;·&nbsp; <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+<script>
+  // BibTeX copy
+  var btn = document.getElementById('copyBib');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('bibtex').innerText;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // close mobile menu after clicking a link
+  document.querySelectorAll('#navMenu .nav-link').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var el = document.getElementById('navMenu');
+      if (el.classList.contains('show')) { bootstrap.Collapse.getOrCreateInstance(el).hide(); }
+    });
+  });
+</script>
+</body>
+</html>
