@@ -41,18 +41,6 @@ The adaptive filter intentionally keeps linear-trajectory RMSE close to the raw 
 0.43 mm for a fixed-gain filter): a small loss of smoothing buys a 96% reduction in display latency,
 and latency is what the operator actually feels.
 
-## Demo
-
-`demo.mp4` (~6 MB, H.264) — freehand puncture with the guidance interface in the loop.
-
-## Local preview
-
-```bash
-git clone https://github.com/MedicalWU/2026-ROBIO-Needle-Guidance.git
-cd 2026-ROBIO-Needle-Guidance
-# then open index.html in a browser
-```
-
 ## Citation
 
 ```bibtex
@@ -65,8 +53,3 @@ cd 2026-ROBIO-Needle-Guidance
   publisher = {IEEE}
 }
 ```
-
-## Contact
-
-Yanhong Wu — yanhongwu@cuhk.edu.hk · Zheng Li — lizheng@cuhk.edu.hk
-Department of Surgery & Multi-Scale Medical Robotics Center, The Chinese University of Hong Kong.
