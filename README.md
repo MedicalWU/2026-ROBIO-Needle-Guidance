@@ -2,7 +2,7 @@
 
 **IEEE ROBIO 2026** · Tengchong, China
 
-[Yanhong Wu](mailto:yanhongwu@cuhk.edu.hk)<sup>1</sup>, Ruoyu Xu<sup>2</sup>, Wenhao Yang<sup>1</sup>, Zihan Men<sup>3</sup>, Zixing Jiang<sup>1</sup>, [Zheng Li](mailto:lizheng@cuhk.edu.hk)<sup>1,2,\*</sup>
+Yanhong Wu<sup>1</sup>, Ruoyu Xu<sup>2</sup>, Wenhao Yang<sup>1</sup>, Zihan Men<sup>3</sup>, Zixing Jiang<sup>1</sup>, Zheng Li<sup>1,2,\*</sup>
 
 <sup>1</sup> Department of Surgery, The Chinese University of Hong Kong
 <sup>2</sup> Multi-Scale Medical Robotics Center, The Chinese University of Hong Kong
@@ -16,63 +16,41 @@
 ## Overview
 
 Freehand in-plane ultrasound-guided puncture asks the operator to hold the probe and the needle
-independently while reading a 2-D image. Magnetic tracking jitter and involuntary hand motion make
-the on-screen alignment cue wobble, which provokes unnecessary corrective movements and hides the
-needle from the imaging plane.
+independently while reading a 2-D image. Magnetic tracking jitter and involuntary hand motion make the
+on-screen alignment cue wobble, which provokes unnecessary corrective movements.
 
-This work builds a magnetic-tracking guidance system that:
+Two magnetic sensors track the probe and the needle (2000 Hz); their relative 6-DoF pose is reduced to
+just two actionable variables — the signed out-of-plane distance `d_⊥` and the needle-to-plane angle
+`θ_plane` — and stabilized by a motion-aware adaptive Kalman filter that interpolates between a stable
+and a responsive noise profile instead of switching between discrete modes. The system stays fully
+freehand: no mechanical guide, no arm, no hardware damping.
 
-1. **Tracks** the probe and the needle with two electromagnetic sensors (2000 Hz) and computes their
-   relative 6-DoF pose from a one-time sensor-to-tool calibration.
-2. **Reduces** the pose to two actionable variables — the signed out-of-plane distance
-   `d_⊥` and the needle-to-plane angle `θ_plane` — so every displayed number maps to a correction the
-   operator can physically make.
-3. **Stabilizes** those cues with a motion-aware adaptive Kalman filter that interpolates between a
-   stable and a responsive noise profile according to motion and innovation magnitude, instead of
-   switching between discrete modes.
-
-The system stays fully freehand: no mechanical guide, no arm, no hardware damping.
-
-## Highlights
+## Results
 
 | Metric | Result |
 | --- | --- |
 | Static fluctuation (RMSE) | 0.20 mm → **0.07 mm** |
-| Motion response delay | **20.1 ms** vs. 503.5 ms for a fixed-gain KF (−96%) |
-| Novice task completion time | 58.3 s → **36.9 s** |
-| Puncture success rate | 80% → **100%** (24/30 → 30/30 trials) |
+| Motion response delay | 503.5 ms → **20.1 ms** |
+| Novice task time | 58.3 s → **36.9 s** |
+| Puncture success | 80% → **100%** |
 | Hand path length | 234.2 mm → **153.8 mm** |
-| Needle visibility loss | 4.4 → **1.6** events per trial |
-| NASA-TLX workload | 77.0 → **51.3** |
+| Needle visibility loss | 4.4 → **1.6** events / trial |
+| NASA-TLX | 77.0 → **51.3** |
 
-Filtering results were obtained with a sensor mounted on a robot executing stationary, 100 mm
-straight-line, and 35 mm-radius circular motion. The user study enrolled six novices performing five
-trials per condition on a static abdominal phantom.
-
-Note on the trade-off: the adaptive filter keeps linear-trajectory RMSE close to the raw signal
-(0.94 mm vs. 0.43 mm for a fixed-gain filter). That is intentional — a small loss of smoothing buys a
-96% reduction in display latency, and latency is what the operator actually feels during insertion.
+The adaptive filter intentionally keeps linear-trajectory RMSE close to the raw signal (0.94 mm vs.
+0.43 mm for a fixed-gain filter): a small loss of smoothing buys a 96% reduction in display latency,
+and latency is what the operator actually feels.
 
 ## Demo
 
-`demo.mp4` (~6 MB, H.264) shows a freehand puncture with the guidance interface in the loop.
-
-## Repository contents
-
-```
-index.html      project page (Bootstrap 5, served by GitHub Pages)
-assets/         figures and video poster
-demo.mp4        demo video
-```
+`demo.mp4` (~6 MB, H.264) — freehand puncture with the guidance interface in the loop.
 
 ## Local preview
 
 ```bash
 git clone https://github.com/MedicalWU/2026-ROBIO-Needle-Guidance.git
 cd 2026-ROBIO-Needle-Guidance
-# open index.html in a browser
-open index.html          # macOS
-start index.html         # Windows
+# then open index.html in a browser
 ```
 
 ## Citation
@@ -90,7 +68,5 @@ start index.html         # Windows
 
 ## Contact
 
-Yanhong Wu — yanhongwu@cuhk.edu.hk
-Zheng Li — lizheng@cuhk.edu.hk
-
+Yanhong Wu — yanhongwu@cuhk.edu.hk · Zheng Li — lizheng@cuhk.edu.hk
 Department of Surgery & Multi-Scale Medical Robotics Center, The Chinese University of Hong Kong.
